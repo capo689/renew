@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "basePublicPath": "/assets/generated",
+  "replacementRule": "Replace the file or change the src for the assetId here. Components must resolve images through this manifest and must not hardcode image paths.",
+  "assets": {
+    "renew.hero.workshop": {
+      "src": "/assets/generated/renew-hero-workshop.png",
+      "packagePath": "assets/generated/renew-hero-workshop.png",
+      "kind": "photography",
+      "status": "generated-replaceable",
+      "width": 1672,
+      "height": 941,
+      "aspectRatio": "16:9",
+      "usage": ["home.hero", "second-life-challenge.hero-or-gallery"],
+      "altCopyId": "home.hero.alt",
+      "focalPoint": { "x": 0.72, "y": 0.55 },
+      "cropGuidance": "Preserve the volunteers, chair, and dresser in the right two-thirds. The left third is intentionally quiet for hero copy.",
+      "overlay": "Use a left-to-right ivory or navy gradient only as needed for live-text contrast.",
+      "generationPrompt": "Create a photorealistic-natural editorial website hero photograph for a nonprofit community event called RENEW, intended as a premium responsive homepage hero background. Wide cinematic 16:9 composition. In a bright community workshop in Central Oregon, a diverse multigenerational group of adult volunteers authentically restores a worn wooden chair and dresser together; one person sands, one repairs a joint, another smiles while organizing hand tools. Warm late-afternoon natural window light, reclaimed wood textures, modest workshop, documentary photography, honest expressions, subtle forest green and deep navy clothing accents, warm ivory highlights. Compose the active people and furniture mostly in the right two-thirds and preserve calm, low-detail negative space in the left third for headline copy. High-end nonprofit campaign photography, realistic hands and tools, shallow-but-useful depth of field, no posed stock-photo feeling. No words, no signs, no letters, no logos, no watermark, no branded products, no date graphics, no church insignia."
+    },
+    "renew.donation.intake": {
+      "src": "/assets/generated/renew-donation-intake.png",
+      "packagePath": "assets/generated/renew-donation-intake.png",
+      "kind": "photography",
+      "status": "generated-replaceable",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "usage": ["home.donation", "donate.hero", "donate.process"],
+      "altCopyId": "home.donation.alt",
+      "focalPoint": { "x": 0.48, "y": 0.54 },
+      "cropGuidance": "Keep all three people, the dresser, chair, and tool box visible when possible. On narrow crops prioritize the donor/volunteer interaction and dresser.",
+      "overlay": "No overlay in split layouts; 12–18% navy only when live text overlaps.",
+      "generationPrompt": "Create a photorealistic-natural editorial website photograph for the furniture donation section of a nonprofit community event. Landscape 4:3 composition. At a welcoming community donation intake area in Central Oregon, two adult volunteers carefully receive and assess a quality wooden dresser, dining chair, and boxed hand tools from a donor. Show dignity, usefulness, and organized care: clipboard without visible writing, furniture blankets, clean rolling cart, warm ivory walls, natural daylight, muted forest green, navy, and burnt orange accents. Diverse adults, authentic candid interaction, realistic furniture scale and hands, premium nonprofit documentary photography, moderately deep focus. Leave modest uncluttered space along the upper-right edge for an optional section label. No damaged junk pile, no sadness, no words, no signs, no labels, no logos, no watermark, no branded products."
+    },
+    "renew.market.makers": {
+      "src": "/assets/generated/renew-market-makers.png",
+      "packagePath": "assets/generated/renew-market-makers.png",
+      "kind": "photography",
+      "status": "generated-replaceable",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "usage": ["home.market", "renew-market.hero", "renew-market.gallery"],
+      "altCopyId": "home.market.alt",
+      "focalPoint": { "x": 0.5, "y": 0.52 },
+      "cropGuidance": "Preserve the maker demonstrating the side table, the market context, and a mix of repurposed goods. Avoid a tight crop that reads as a plant shop only.",
+      "overlay": "Prefer separate live-text panel. If used as a hero background, add a bottom-to-top navy gradient.",
+      "generationPrompt": "Create a photorealistic-natural editorial website photograph for a community RENEW Market section. Landscape 4:3 composition. An inviting indoor-outdoor artisan market in Central Oregon featuring beautifully repurposed furniture, reclaimed-wood home goods, planters, lamps, and handmade decor. Diverse adult makers and visitors engage naturally; a maker explains a refinished side table while another visitor examines a crafted planter. Warm string-light atmosphere balanced with daylight, tasteful forest green foliage, deep navy fabric, burnt orange and natural wood accents, premium documentary nonprofit campaign photography, tactile materials, realistic hands and products, abundant warmth without visual clutter. Arrange the strongest products and people in the left and center; leave quieter negative space toward the upper-right for optional overlay copy. No visible prices, no readable signage, no words, no logos, no watermark, no branded products, no e-commerce UI."
+    },
+    "renew.impact.community": {
+      "src": "/assets/generated/renew-community-impact.png",
+      "packagePath": "assets/generated/renew-community-impact.png",
+      "kind": "photography",
+      "status": "generated-replaceable",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "usage": ["home.impact", "impact-story-card", "about-outcome"],
+      "altCopyId": "home.impact.alt",
+      "focalPoint": { "x": 0.5, "y": 0.5 },
+      "cropGuidance": "Preserve the family/volunteer relationship and enough restored furniture to communicate the outcome. Do not crop to isolate children.",
+      "overlay": "No overlay in standard split layout; keep copy beside the image.",
+      "generationPrompt": "Create a photorealistic-natural editorial website photograph for the impact section of a Christian community furniture-renewal nonprofit event, welcoming and service-centered rather than promotional. Landscape 4:3 composition. Inside a modest, newly furnished living room, a diverse family and two adult volunteers share a warm, respectful moment after placing a restored wooden dining table, chairs, and a refinished dresser. Convey dignity, relief, community, and lasting relationship without pity or staged celebration. Soft morning window light, Central Oregon character, warm ivory room, natural wood, small forest-green plants, subtle navy and muted burgundy wardrobe accents, premium documentary photography, authentic expressions, realistic hands and furniture, clean but lived-in environment. Preserve a slightly quieter upper-left area for optional copy. No words, no religious symbols in frame, no logos, no watermark, no branded products, no exaggerated emotion, no oversized house."
+    },
+    "renew.brand.wordmark": {
+      "src": "/assets/brand/renew-wordmark.svg",
+      "kind": "brand-mark",
+      "status": "owner-supplied-required",
+      "usage": ["global.header", "global.footer", "metadata.open-graph"],
+      "altCopyId": "global.brand.name",
+      "fallback": "Render live text RENEW in the approved condensed display font with a simple decorative leaf SVG. Do not invent or trace an official logo."
+    },
+    "renew.brand.fellowship": {
+      "src": "/assets/brand/fellowship-at-bend.svg",
+      "kind": "brand-mark",
+      "status": "owner-supplied-required",
+      "usage": ["global.footer", "event-details.facts"],
+      "altCopyId": "event.venue",
+      "fallback": "Use the live venue name without a placeholder logo."
+    },
+    "renew.brand.furnishHope": {
+      "src": "/assets/brand/furnish-hope.svg",
+      "kind": "brand-mark",
+      "status": "owner-supplied-required",
+      "usage": ["home.impact", "global.footer"],
+      "altCopyId": "event.beneficiary.label",
+      "fallback": "Use the live phrase Benefiting Furnish Hope until an approved asset and permission are supplied."
+    },
+    "renew.texture.paper": {
+      "src": "/assets/textures/paper-noise.webp",
+      "kind": "texture",
+      "status": "builder-created-css-or-procedural",
+      "usage": ["global.background"],
+      "altCopyId": null,
+      "fallback": "Use a tiny embedded procedural noise texture or CSS background at 2–4% opacity; it is decorative and must not reduce contrast."
+    },
+    "renew.og.default": {
+      "src": "/assets/brand/renew-og-1200x630.jpg",
+      "kind": "social-card",
+      "status": "builder-compose-from-live-assets",
+      "usage": ["metadata.open-graph"],
+      "altCopyId": "home.hero.title",
+      "fallback": "Compose a 1200x630 card using the hero photo, live brand wordmark, tagline, event date, and venue. Keep source text editable and export only for metadata."
+    }
+  }
+}

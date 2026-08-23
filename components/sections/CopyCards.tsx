@@ -1,0 +1,2 @@
+import { copy, type CopyId } from "@/content/copy";
+export function CopyCards({ ids, numbered = false, two = false }: { ids: { title: CopyId; body?: CopyId }[]; numbered?: boolean; two?: boolean }) { return <div className={`cards ${two ? "two" : ""}`}>{ids.map((item,index)=><article className="card" key={item.title}>{numbered&&<span className="number">0{index+1}</span>}<h3 data-copy-id={item.title}>{copy(item.title)}</h3>{item.body&&<p data-copy-id={item.body}>{copy(item.body)}</p>}</article>)}</div>; }
