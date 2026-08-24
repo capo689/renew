@@ -17,7 +17,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
     <div className="footer-editorial-grid">
       <section className="footer-mission">
         <span className="footer-zone-number" aria-hidden="true">01</span>
-        <h2 data-copy-id="global.footer.explore">{copy("global.footer.explore")}</h2>
+        <h2 data-copy-id="global.footer.engage">{copy("global.footer.engage")}</h2>
         <p data-copy-id="global.footer.mission">{copy("global.footer.mission")}</p>
         <span className="demo-badge" data-copy-id="global.demo.badge">{copy("global.demo.badge")}</span>
       </section>

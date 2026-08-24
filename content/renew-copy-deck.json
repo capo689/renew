@@ -24,6 +24,7 @@
     "global.header.menu.title": { "tag": "h2", "text": "Explore RENEW", "notes": "Mobile sheet heading." },
 
     "global.footer.mission": { "tag": "p", "text": "Give what you have. Teach what you know. Develop what is within you. Create what you can. Give it forward.", "notes": "Footer mission statement." },
+    "global.footer.engage": { "tag": "h2", "text": "Engage", "notes": "Footer mission column heading." },
     "global.footer.explore": { "tag": "h2", "text": "Explore", "notes": "Footer column heading." },
     "global.footer.act": { "tag": "h2", "text": "Take Action", "notes": "Footer column heading." },
     "global.footer.event": { "tag": "h2", "text": "Event + Contact", "notes": "Footer column heading." },
