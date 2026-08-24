@@ -1,3 +1,28 @@
-import type { Metadata } from "next";import { SiteHeader } from "@/components/layout/SiteHeader";import { SiteFooter } from "@/components/layout/SiteFooter";import { PageHero } from "@/components/sections/PageHero";import { SectionHeading } from "@/components/sections/SectionHeading";import { CopyCards } from "@/components/sections/CopyCards";import { PhotoFrame } from "@/components/ui/PhotoFrame";import { DemoForm } from "@/components/forms/DemoForm";import { MarketFilter } from "@/components/market/MarketFilter";import { copy,type CopyId } from "@/content/copy";
-export const metadata:Metadata={title:copy("market.meta.title"),description:copy("market.meta.description"),alternates:{canonical:"/renew-market"}};
-export default function MarketPage(){return <><SiteHeader activeRoute="/renew-market"/><main id="main-content"><PageHero eyebrow="market.hero.eyebrow" title="market.hero.title" body="market.hero.body"/><section className="section"><div className="container split"><PhotoFrame assetId="renew.market.makers" className="photo-frame square" priority/><div><SectionHeading title="market.categories.title"/><MarketFilter/></div></div></section><section className="section ivory"><div className="container"><SectionHeading title="market.requirements.title" body="market.requirements.body"/><CopyCards ids={[1,2,3].map(n=>({title:`market.requirement.${n}` as CopyId}))}/><div className="cta-band" style={{marginTop:25}}><p data-copy-id="market.requirement.pending">{copy("market.requirement.pending")}</p></div></div></section><section className="section navy"><div className="container"><h2 data-copy-id="market.vendors.title">{copy("market.vendors.title")}</h2><p className="lead" data-copy-id="market.vendors.empty">{copy("market.vendors.empty")}</p></div></section><section id="apply" className="section"><div className="container"><DemoForm mode="vendor"/></div></section></main><SiteFooter/></>}
+import type { Metadata } from "next";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/sections/PageHero";
+import { SectionHeading } from "@/components/sections/SectionHeading";
+import { CopyCards } from "@/components/sections/CopyCards";
+import { AnchorRail } from "@/components/sections/AnchorRail";
+import { RelatedRoutes } from "@/components/sections/RelatedRoutes";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
+import { CopyLink } from "@/components/ui/CopyLink";
+import { DemoForm } from "@/components/forms/DemoForm";
+import { MarketFilter } from "@/components/market/MarketFilter";
+import { copy, type CopyId } from "@/content/copy";
+
+export const metadata: Metadata = { title: copy("market.meta.title"), description: copy("market.meta.description"), alternates: { canonical: "/renew-market" } };
+
+export default function MarketPage() {
+  return <><SiteHeader activeRoute="/renew-market" /><main id="main-content" className="route-page market-page">
+    <PageHero eyebrow="market.hero.eyebrow" title="market.hero.title" body="market.hero.body" className="market-route-hero"><div className="hero-actions"><CopyLink copyId="home.market.cta.explore" href="#categories" actionId="market.explore" className="button inverse" /><CopyLink copyId="home.market.cta.vendor" href="#apply" actionId="market.apply" className="button on-dark secondary" /></div></PageHero>
+    <AnchorRail items={[{href:"#categories",label:"market.categories.title"},{href:"#mission",label:"market.requirements.title"},{href:"#makers",label:"market.vendors.title"},{href:"#apply",label:"market.form.title"}]} />
+    <section id="categories" className="section category-gallery" data-section-id="categories"><div className="container category-layout"><div><SectionHeading title="market.categories.title" /><MarketFilter /></div><div className="market-montage"><PhotoFrame assetId="renew.market.makers" className="market-photo large" priority /><PhotoFrame assetId="renew.hero.workshop" className="market-photo small" /></div></div></section>
+    <section className="section maker-story" data-section-id="maker-story"><div className="container split"><PhotoFrame assetId="renew.market.makers" className="route-photo" /><div><p className="eyebrow" data-copy-id="market.hero.eyebrow">{copy("market.hero.eyebrow")}</p><h2 data-copy-id="home.market.title">{copy("home.market.title")}</h2><p className="lead" data-copy-id="home.market.body">{copy("home.market.body")}</p></div></div></section>
+    <section id="mission" className="section requirements-section" data-section-id="requirements"><div className="container requirements-layout"><div><SectionHeading title="market.requirements.title" body="market.requirements.body" /><p className="pending-note" data-copy-id="market.requirement.pending">{copy("market.requirement.pending")}</p></div><CopyCards ids={[1,2,3].map((n) => ({ title: `market.requirement.${n}` as CopyId }))} /></div></section>
+    <section id="makers" className="section makers-empty" data-section-id="makers"><div className="container"><span className="chapter-number" aria-hidden="true">06</span><h2 data-copy-id="market.vendors.title">{copy("market.vendors.title")}</h2><p className="lead" data-copy-id="market.vendors.empty">{copy("market.vendors.empty")}</p><PhotoFrame assetId="renew.market.makers" className="makers-wide-photo" /></div></section>
+    <section id="apply" className="section form-workspace" data-section-id="apply"><div className="container form-shell"><aside><h2 data-copy-id="market.form.title">{copy("market.form.title")}</h2><p data-copy-id="market.requirements.body">{copy("market.requirements.body")}</p></aside><DemoForm mode="vendor" /></div></section>
+    <section className="section related-section" data-section-id="related"><div className="container"><RelatedRoutes title="market.confirm.title" links={[{href:"/second-life-challenge",label:"challenge.hero.title",action:"related.challenge"},{href:"/get-involved",label:"global.header.nav.involved",action:"related.involved"},{href:"/event-details",label:"global.header.nav.details",action:"related.details"}]} /></div></section>
+  </main><SiteFooter /></>;
+}

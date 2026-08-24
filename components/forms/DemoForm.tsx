@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { copy, type CopyId } from "@/content/copy";
 import { submitDemoForm } from "@/lib/demo-submit";
 
 type Mode = "involved" | "donation" | "challenge" | "vendor" | "leader" | "prayer" | "contact";
+type FieldDef = { id: CopyId; name: string; type?: string; required?: boolean; wide?: boolean; options?: CopyId[]; textarea?: boolean; help?: CopyId; show?: (values: Record<string,string>) => boolean };
 const config: Record<Mode, { title: CopyId; submit: CopyId; confirmTitle: CopyId; confirmBody: CopyId }> = {
   involved: { title: "involved.form.title", submit: "involved.form.submit", confirmTitle: "involved.confirm.title", confirmBody: "involved.confirm.body" },
   donation: { title: "donate.form.title", submit: "donate.form.submit", confirmTitle: "donate.confirm.title", confirmBody: "donate.confirm.body" },
@@ -15,47 +16,101 @@ const config: Record<Mode, { title: CopyId; submit: CopyId; confirmTitle: CopyId
   prayer: { title: "form.prayer.commitment.label", submit: "form.prayer.submit", confirmTitle: "form.prayer.confirm.title", confirmBody: "form.prayer.confirm.body" },
   contact: { title: "details.contact.title", submit: "details.contact.submit", confirmTitle: "details.contact.confirm.title", confirmBody: "details.contact.confirm.body" },
 };
-const field = (id: CopyId, name: string, type = "text", required = true) => ({ id, name, type, required });
+const pathOptions: CopyId[] = ["path.give.title","path.build.title","path.teach.title","path.sell.title","path.serve.title","path.share.title","leader.card.cta","form.prayer.commitment.label"];
+const roleOptions: CopyId[] = ["leader.operations.title","leader.furniture.title","leader.people.title","leader.partnerships.title","leader.experience.title","leader.marketing.title"];
+const categoryOptions: CopyId[] = ["market.category.furniture","market.category.home","market.category.art","market.category.garden","market.category.gifts"];
+
+const common: FieldDef[] = [
+  {id:"form.common.firstName.label",name:"firstName",required:true}, {id:"form.common.lastName.label",name:"lastName"},
+  {id:"form.common.email.label",name:"email",type:"email",required:true}, {id:"form.common.phone.label",name:"phone",type:"tel"},
+  {id:"form.common.contact.label",name:"contact",options:["form.common.contact.email","form.common.contact.phone"],required:true},
+];
+
+function fieldsFor(mode: Mode): FieldDef[] {
+  if (mode === "involved") return [...common,{id:"involved.paths.title",name:"choice",options:pathOptions,required:true,wide:true},{id:"form.common.message.label",name:"message",textarea:true,wide:true}];
+  if (mode === "donation") return [...common,
+    {id:"form.donation.category.label",name:"category",options:["donation.need.tables","donation.need.dressers","donation.need.beds","donation.need.couches","donation.need.tools"],required:true},
+    {id:"form.donation.description.label",name:"description",textarea:true,required:true,wide:true},{id:"form.donation.condition.label",name:"condition",required:true},
+    {id:"form.donation.quantity.label",name:"quantity",type:"number",required:true},{id:"form.donation.logistics.label",name:"logistics",options:["form.donation.pickup","form.donation.dropoff","form.donation.unsure"],required:true},
+    {id:"form.donation.address.label",name:"address",wide:true,show:(v)=>v.logistics==="form.donation.pickup"},{id:"form.donation.access.label",name:"access",wide:true,help:"form.donation.access.help"},
+  ];
+  if (mode === "challenge") return [...common,
+    {id:"form.challenge.audience.label",name:"audience",options:["challenge.audience.builder","challenge.audience.mentor","challenge.audience.team"],required:true},
+    {id:"form.challenge.experience.label",name:"experience",required:true},{id:"form.challenge.project.label",name:"project",textarea:true,wide:true,required:true},
+    {id:"form.challenge.skills.label",name:"skills",wide:true},{id:"form.challenge.mentor.label",name:"mentor",required:true},
+    {id:"form.challenge.teamName.label",name:"teamName",show:(v)=>v.audience==="challenge.audience.team"},{id:"form.challenge.teamSize.label",name:"teamSize",type:"number",show:(v)=>v.audience==="challenge.audience.team"},
+    {id:"form.challenge.accessibility.label",name:"accessibility",textarea:true,wide:true},
+  ];
+  if (mode === "vendor") return [...common,
+    {id:"form.vendor.business.label",name:"business",required:true},{id:"form.vendor.contact.label",name:"vendorContact",required:true},
+    {id:"form.vendor.website.label",name:"website",type:"url"},{id:"form.vendor.categories.label",name:"categories",options:categoryOptions,required:true},
+    {id:"form.vendor.description.label",name:"description",textarea:true,wide:true,required:true},{id:"form.vendor.booth.label",name:"booth",wide:true},
+    {id:"form.vendor.power.label",name:"power"},
+  ];
+  if (mode === "leader") return [...common,{id:"form.leader.role.label",name:"role",options:roleOptions,required:true},{id:"form.leader.experience.label",name:"experience",textarea:true,wide:true,required:true},{id:"form.leader.why.label",name:"why",textarea:true,wide:true,required:true},{id:"form.leader.availability.label",name:"availability",wide:true}];
+  if (mode === "prayer") return [common[0],common[2],{id:"form.prayer.theme.label",name:"theme",required:true},{id:"form.prayer.request.label",name:"request",textarea:true,wide:true}];
+  return [...common,{id:"form.common.message.label",name:"message",textarea:true,wide:true,required:true}];
+}
+
+const consentByMode: Partial<Record<Mode, CopyId>> = { donation:"form.donation.consent", challenge:"form.challenge.consent", vendor:"form.vendor.consent", leader:"form.leader.consent" };
 
 export function DemoForm({ mode, defaultChoice = "" }: { mode: Mode; defaultChoice?: string }) {
   const c = config[mode];
+  const allFields = useMemo(() => fieldsFor(mode), [mode]);
   const [values, setValues] = useState<Record<string,string>>({ choice: defaultChoice });
   const [errors, setErrors] = useState<string[]>([]);
-  const [reviewing, setReviewing] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
+  const [step, setStep] = useState<"edit"|"review"|"done">("edit");
+  const [busy, setBusy] = useState(false);
+  const [reference, setReference] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
-  const confirmRef = useRef<HTMLHeadingElement>(null);
+  const [fileError, setFileError] = useState<CopyId | null>(null);
+  const [showReset, setShowReset] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const visibleFields = allFields.filter((f) => !f.show || f.show(values));
+
+  useEffect(() => {
+    if (mode === "involved" && !defaultChoice) {
+      const path = new URLSearchParams(window.location.search).get("path");
+      const matching = pathOptions.find((id) => id.includes(`.${path}.`));
+      if (matching) setValues((v) => ({...v,choice:matching}));
+    }
+  }, [mode, defaultChoice]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
-  useEffect(() => { if (done) confirmRef.current?.focus(); }, [done]);
+  useEffect(() => { if (step !== "edit") headingRef.current?.focus(); }, [step]);
 
-  const common = [field("form.common.firstName.label","firstName"), field("form.common.lastName.label","lastName", "text", false), field("form.common.email.label","email","email"), field("form.common.phone.label","phone","tel", false)];
-  const extras = mode === "donation" ? [field("form.donation.category.label","category"),field("form.donation.description.label","description"),field("form.donation.condition.label","condition"),field("form.donation.quantity.label","quantity","number"),field("form.donation.access.label","message","text",false)]
-    : mode === "challenge" ? [field("form.challenge.audience.label","audience"),field("form.challenge.experience.label","experience"),field("form.challenge.project.label","project"),field("form.challenge.skills.label","skills","text",false)]
-    : mode === "vendor" ? [field("form.vendor.business.label","business"),field("form.vendor.categories.label","categories"),field("form.vendor.description.label","description"),field("form.vendor.booth.label","booth","text",false)]
-    : mode === "leader" ? [field("form.leader.role.label","role"),field("form.leader.experience.label","experience"),field("form.leader.why.label","why"),field("form.leader.availability.label","availability","text",false)]
-    : mode === "prayer" ? [field("form.prayer.theme.label","theme"),field("form.prayer.request.label","request","text",false)]
-    : [field("form.common.message.label","message")];
-  const fields = mode === "prayer" ? [...common.slice(0,3), ...extras] : [...common, ...extras];
-
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    const invalid = fields.filter((f) => f.required && !values[f.name]?.trim()).map((f) => f.name);
+  const update = (name:string,value:string) => { setValues((v)=>({...v,[name]:value})); if(errors.includes(name)) setErrors((e)=>e.filter((x)=>x!==name)); };
+  const validate = () => {
+    const invalid = visibleFields.filter((f)=>f.required&&!values[f.name]?.trim()).map((f)=>f.name);
     if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) invalid.push("email");
+    if (values.phone && values.phone.replace(/\D/g,"").length < 10) invalid.push("phone");
+    if (consentByMode[mode] && values.consent !== "yes") invalid.push("consent");
     setErrors([...new Set(invalid)]);
-    if (invalid.length) { document.getElementById(`field-${invalid[0]}`)?.focus(); return; }
-    setReviewing(true); const result = await submitDemoForm(values); setReviewing(false); setDone(result.reference);
+    return invalid;
   };
-  const reset = () => { if (window.confirm(`${copy("form.common.resetConfirm.title")}\n\n${copy("form.common.resetConfirm.body")}`)) { setValues({ choice: defaultChoice }); setErrors([]); setDone(null); if (preview) URL.revokeObjectURL(preview); setPreview(null); } };
+  const beginReview = (event: React.FormEvent) => { event.preventDefault(); const invalid=validate(); if(invalid.length){document.getElementById(`field-${invalid[0]}`)?.focus();return;} setStep("review"); };
+  const finish = async () => { setBusy(true); const result=await submitDemoForm(values); setReference(result.reference); setBusy(false); setStep("done"); };
+  const clear = () => { setValues({choice:defaultChoice}); setErrors([]); setStep("edit"); setReference(""); setShowReset(false); setFileError(null); if(preview)URL.revokeObjectURL(preview); setPreview(null); };
+  const pickFile = (file?: File) => { if(!file)return; if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setFileError("form.error.fileType");return;} if(file.size>10*1024*1024){setFileError("form.error.fileSize");return;} setFileError(null); if(preview)URL.revokeObjectURL(preview); setPreview(URL.createObjectURL(file)); };
 
-  if (done) return <section className="form-confirm" role="status"><h2 ref={confirmRef} tabIndex={-1} data-copy-id={c.confirmTitle}>{copy(c.confirmTitle)}</h2><p data-copy-id={c.confirmBody}>{copy(c.confirmBody)}</p><strong aria-label="Demo reference">{done}</strong><button className="button primary" onClick={() => { setValues({ choice: defaultChoice }); setDone(null); }} data-copy-id="form.common.startAnother">{copy("form.common.startAnother")}</button></section>;
-  return <form className="demo-form" onSubmit={submit} noValidate>
-    <div className="demo-notice"><p data-copy-id="global.demo.notice">{copy("global.demo.notice")}</p></div>
-    <h2 data-copy-id={c.title}>{copy(c.title)}</h2>
-    {errors.length > 0 && <div className="error-summary" role="alert" tabIndex={-1}><strong data-copy-id="form.common.errorSummary">{copy("form.common.errorSummary")}</strong><p data-copy-id="form.error.required">{copy("form.error.required")}</p></div>}
-    <div className="form-grid">
-      {fields.map((f) => <label key={f.name} className={f.name === "message" || f.name === "description" || f.name === "why" ? "wide" : ""} htmlFor={`field-${f.name}`} data-copy-id={f.id}>{copy(f.id)}{f.required && <span aria-hidden="true"> *</span>}<input id={`field-${f.name}`} name={f.name} type={f.type} min={f.type === "number" ? 1 : undefined} max={f.type === "number" ? 99 : undefined} value={values[f.name] || ""} onChange={(e)=>setValues(v=>({...v,[f.name]:e.target.value}))} aria-invalid={errors.includes(f.name)} aria-describedby={errors.includes(f.name) ? `error-${f.name}` : undefined}/>{errors.includes(f.name)&&<span id={`error-${f.name}`} className="field-error" data-copy-id="form.error.required">{copy("form.error.required")}</span>}</label>)}
-      {(mode === "donation" || mode === "vendor") && <label className="wide file-field" data-copy-id={mode === "vendor" ? "form.vendor.images.label" : "form.upload.label"}>{copy(mode === "vendor" ? "form.vendor.images.label" : "form.upload.label")}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e)=>{const file=e.target.files?.[0]; if(!file)return; if(preview)URL.revokeObjectURL(preview);setPreview(URL.createObjectURL(file));}}/>{preview && <span className="preview"><Image src={preview} alt="" width={90} height={70} unoptimized/><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);}} data-copy-id="form.upload.remove">{copy("form.upload.remove")}</button></span>}<small data-copy-id="form.upload.help">{copy("form.upload.help")}</small></label>}
+  if (step === "done") return <section className="form-confirm" role="status"><h2 ref={headingRef} tabIndex={-1} data-copy-id={c.confirmTitle}>{copy(c.confirmTitle)}</h2><p data-copy-id={c.confirmBody}>{copy(c.confirmBody)}</p><strong>{reference}</strong><button className="button inverse" onClick={clear} data-copy-id="form.common.startAnother">{copy("form.common.startAnother")}</button></section>;
+  if (step === "review") return <section className="form-review"><h2 ref={headingRef} tabIndex={-1} data-copy-id={c.submit}>{copy(c.submit)}</h2><dl>{visibleFields.filter((f)=>values[f.name]).map((f)=><div key={f.name}><dt data-copy-id={f.id}>{copy(f.id)}</dt><dd data-copy-id={f.options?.includes(values[f.name] as CopyId)?values[f.name]:undefined}>{f.options?.includes(values[f.name] as CopyId)?copy(values[f.name] as CopyId):values[f.name]}</dd></div>)}</dl>{preview&&<Image src={preview} alt="" width={180} height={130} unoptimized/>}<div className="form-actions"><button className="button secondary" type="button" onClick={()=>setStep("edit")} data-copy-id="form.common.back">{copy("form.common.back")}</button><button className="button primary" type="button" onClick={finish} disabled={busy} data-copy-id={busy?"form.common.reviewing":"form.common.continue"}>{copy(busy?"form.common.reviewing":"form.common.continue")}</button></div></section>;
+
+  return <form className="demo-form" onSubmit={beginReview} noValidate>
+    <div className="demo-notice"><p data-copy-id="global.demo.notice">{copy("global.demo.notice")}</p></div><h2 data-copy-id={c.title}>{copy(c.title)}</h2>
+    <p className="form-key"><span data-copy-id="form.common.required">{copy("form.common.required")}</span> · <span data-copy-id="form.common.optional">{copy("form.common.optional")}</span></p>
+    {errors.length>0&&<div className="error-summary" role="alert"><strong data-copy-id="form.common.errorSummary">{copy("form.common.errorSummary")}</strong><p data-copy-id={errors.includes("email")?"form.error.email":errors.includes("phone")?"form.error.phone":"form.error.required"}>{copy(errors.includes("email")?"form.error.email":errors.includes("phone")?"form.error.phone":"form.error.required")}</p></div>}
+    <div className="form-grid">{visibleFields.map((f)=><label key={f.name} className={f.wide?"wide":""} htmlFor={`field-${f.name}`} data-copy-id={f.id}>{copy(f.id)} {f.required&&<span aria-hidden="true">*</span>}
+      {f.options
+        ? <select id={`field-${f.name}`} value={values[f.name]||""} onChange={(e)=>update(f.name,e.target.value)} aria-invalid={errors.includes(f.name)}><option value="" />{f.options.map((id)=><option key={id} value={id} data-copy-id={id}>{copy(id)}</option>)}</select>
+        : f.textarea
+          ? <textarea id={`field-${f.name}`} rows={4} value={values[f.name]||""} onChange={(e)=>update(f.name,e.target.value)} aria-invalid={errors.includes(f.name)}/>
+          : <input id={`field-${f.name}`} type={f.type||"text"} min={f.type==="number"?1:undefined} max={f.type==="number"?99:undefined} value={values[f.name]||""} onChange={(e)=>update(f.name,e.target.value)} aria-invalid={errors.includes(f.name)}/>}
+      {f.help&&<small data-copy-id={f.help}>{copy(f.help)}</small>}{errors.includes(f.name)&&<small className="field-error" data-copy-id={f.name==="email"?"form.error.email":f.name==="phone"?"form.error.phone":"form.error.required"}>{copy(f.name==="email"?"form.error.email":f.name==="phone"?"form.error.phone":"form.error.required")}</small>}
+    </label>)}
+    {(mode==="donation"||mode==="vendor")&&<label className="wide file-field" data-copy-id={mode==="vendor"?"form.vendor.images.label":"form.upload.label"}>{copy(mode==="vendor"?"form.vendor.images.label":"form.upload.label")}<span className="file-button" data-copy-id="form.upload.choose">{copy("form.upload.choose")}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e)=>pickFile(e.target.files?.[0])}/><small data-copy-id="form.upload.help">{copy("form.upload.help")}</small>{fileError&&<small className="field-error" data-copy-id={fileError}>{copy(fileError)}</small>}{preview&&<span className="preview"><Image src={preview} alt="" width={90} height={70} unoptimized/><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);}} data-copy-id="form.upload.remove">{copy("form.upload.remove")}</button></span>}</label>}
+    {consentByMode[mode]&&<label className="wide consent-field"><input id="field-consent" type="checkbox" checked={values.consent==="yes"} onChange={(e)=>update("consent",e.target.checked?"yes":"")}/><span data-copy-id={consentByMode[mode]}>{copy(consentByMode[mode]!)}</span>{errors.includes("consent")&&<small className="field-error" data-copy-id="form.error.required">{copy("form.error.required")}</small>}</label>}
     </div>
-    <div className="form-actions"><button className="button primary" type="submit" disabled={reviewing} data-copy-id={reviewing ? "form.common.reviewing" : c.submit}>{copy(reviewing ? "form.common.reviewing" : c.submit)}</button><button className="button quiet" type="button" onClick={reset} data-copy-id="form.common.reset">{copy("form.common.reset")}</button></div>
+    <div className="form-actions"><button className="button primary" type="submit" data-copy-id={c.submit}>{copy(c.submit)}</button><button className="button quiet" type="button" onClick={()=>setShowReset(true)} data-copy-id="form.common.reset">{copy("form.common.reset")}</button></div>
+    {showReset&&<div className="reset-confirm" role="alertdialog" aria-modal="true"><h3 data-copy-id="form.common.resetConfirm.title">{copy("form.common.resetConfirm.title")}</h3><p data-copy-id="form.common.resetConfirm.body">{copy("form.common.resetConfirm.body")}</p><div className="form-actions"><button type="button" className="button primary" onClick={clear} data-copy-id="form.common.resetConfirm.yes">{copy("form.common.resetConfirm.yes")}</button><button type="button" className="button secondary" onClick={()=>setShowReset(false)} data-copy-id="form.common.resetConfirm.no">{copy("form.common.resetConfirm.no")}</button></div></div>}
   </form>;
 }

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedFor": "RENEW approved redesign handoff",
+  "source": "content/renew-copy-deck.json",
+  "sourceRecordCount": 402,
+  "assignedRecordCount": 402,
+  "implementedRecordCount": 402,
+  "unassignedRecordCount": 0,
+  "paraphrasedRecordCount": 0,
+  "dataCopyIdRequired": true,
+  "exactTextRequired": true,
+  "homepageForbiddenNamespaceCount": 0,
+  "namespaceCounts": {
+    "global": 33,
+    "event": 11,
+    "home": 61,
+    "journey": 15,
+    "path": 18,
+    "donation": 5,
+    "challenge": 23,
+    "experience": 8,
+    "impact": 10,
+    "prayer": 13,
+    "involved": 16,
+    "donate": 29,
+    "market": 23,
+    "leaders": 10,
+    "leader": 35,
+    "details": 22,
+    "form": 70
+  },
+  "routeOwnership": {
+    "/": ["global.*", "event.*", "home.meta.*", "home.hero.*", "home.about.*", "home.journey.*", "home.participation.*", "home.donation.*", "home.challenge.*", "home.market.*", "home.impact.*", "home.prayer.*", "home.details.*", "journey.*", "path.*", "donation.*", "challenge.step1.*", "challenge.step2.*", "challenge.step3.*", "impact.*"],
+    "/get-involved": ["involved.*", "home.leaders.*", "path.*", "home.prayer.*", "prayer.*", "form.common.*", "form.prayer.*"],
+    "/donate": ["donate.*", "donation.*", "form.common.*", "form.error.*", "form.upload.*", "form.donation.*"],
+    "/second-life-challenge": ["challenge.*", "form.common.*", "form.error.*", "form.challenge.*"],
+    "/renew-market": ["market.*", "form.common.*", "form.error.*", "form.upload.*", "form.vendor.*"],
+    "/team-leaders": ["leaders.*", "leader.*", "form.common.*", "form.error.*", "form.leader.*"],
+    "/event-details": ["details.*", "event.*", "home.experience.*", "experience.*", "form.common.*", "form.error.*"]
+  },
+  "verification": {
+    "contentValidator": "pass — 402 copy records and 9 asset records",
+    "homepageDistinctInitialCopyIds": 138,
+    "homepageForbiddenInitialCopyIds": [],
+    "interactiveStatesCovered": ["validation", "conditional fields", "local image preview", "review", "edit", "confirmation", "reset confirmation"],
+    "notes": "Metadata, image alt text, accessible names, collapsed disclosures, conditional fields, and confirmation states are counted in their intended semantic or interactive state."
+  }
+}

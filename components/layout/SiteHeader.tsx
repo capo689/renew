@@ -45,7 +45,7 @@ export function SiteHeader({ activeRoute }: { activeRoute?: string }) {
     </header>
     {open && <div className="menu-backdrop" onMouseDown={close}>
       <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" onMouseDown={(e) => e.stopPropagation()}>
-        <button ref={closeRef} className="menu-close" onClick={close} data-copy-id="global.modal.close" aria-label={copy("global.header.menu.close")}>{copy("global.modal.close")}</button>
+        <button ref={closeRef} className="menu-close" onClick={close} data-copy-id="global.modal.close" aria-label={copy("global.modal.closeLabel")}><span data-copy-id="global.modal.closeLabel" className="sr-only">{copy("global.modal.closeLabel")}</span>{copy("global.modal.close")}</button>
         <h2 data-copy-id="global.header.menu.title">{copy("global.header.menu.title")}</h2>
         {nav.map(({ href, id }) => <Link key={id} href={href} onClick={() => setOpen(false)} data-copy-id={id}>{copy(id)}</Link>)}
         <Link href="/donate" onClick={() => setOpen(false)} data-copy-id="global.header.cta.donate">{copy("global.header.cta.donate")}</Link>
