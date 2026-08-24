@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalCopy, LegalOverlay, LegalSection } from "@/components/legal/LegalOverlay";
 import { copy } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("privacy.meta.title"), description: copy("privacy.meta.description"), alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMetadata({ title: copy("privacy.meta.title"), description: copy("privacy.meta.description"), path: "/privacy" });
 
 export default function PrivacyPage() {
   return <LegalOverlay eyebrow="privacy.eyebrow" title="privacy.title" intro="privacy.intro">

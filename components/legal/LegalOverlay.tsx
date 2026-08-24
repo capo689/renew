@@ -3,7 +3,7 @@ import Link from "next/link";
 import { copy, type CopyId } from "@/content/copy";
 import { LegalCloseButton } from "@/components/legal/LegalCloseButton.client";
 
-export function LegalOverlay({ eyebrow, title, intro, children }: { eyebrow: CopyId; title: CopyId; intro: CopyId; children: ReactNode }) {
+export function LegalOverlay({ eyebrow, title, intro, metaLabel = "legal.effective.label", metaDate = "legal.effective.date", metaDateTime = "2026-08-24", children }: { eyebrow: CopyId; title: CopyId; intro: CopyId; metaLabel?: CopyId; metaDate?: CopyId; metaDateTime?: string; children: ReactNode }) {
   return <main className="legal-overlay" id="main-content">
     <article className="legal-sheet" role="dialog" aria-modal="true" aria-labelledby="legal-title">
       <header className="legal-header">
@@ -14,7 +14,7 @@ export function LegalOverlay({ eyebrow, title, intro, children }: { eyebrow: Cop
         <div><p className="eyebrow" data-copy-id={eyebrow}>{copy(eyebrow)}</p><h1 id="legal-title" data-copy-id={title}>{copy(title)}</h1></div>
         <p className="lead" data-copy-id={intro}>{copy(intro)}</p>
       </div>
-      <div className="legal-meta"><span data-copy-id="legal.effective.label">{copy("legal.effective.label")}</span><time dateTime="2026-08-24" data-copy-id="legal.effective.date">{copy("legal.effective.date")}</time></div>
+      <div className="legal-meta"><span data-copy-id={metaLabel}>{copy(metaLabel)}</span><time dateTime={metaDateTime} data-copy-id={metaDate}>{copy(metaDate)}</time></div>
       <div className="legal-body">{children}</div>
       <footer className="legal-end"><p className="script" data-copy-id="global.brand.closing">{copy("global.brand.closing")}</p><LegalCloseButton className="button primary legal-close-bottom" /></footer>
     </article>

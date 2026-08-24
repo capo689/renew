@@ -10,8 +10,9 @@ import { DemoForm } from "@/components/forms/DemoForm";
 import { CopyLink } from "@/components/ui/CopyLink";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("involved.meta.title"), description: copy("involved.meta.description"), alternates: { canonical: "/get-involved" } };
+export const metadata: Metadata = pageMetadata({ title: copy("involved.meta.title"), description: copy("involved.meta.description"), path: "/get-involved", image: "/assets/generated/renew-community-impact.png", imageAlt: copy("home.impact.alt") });
 const prayers = ["people", "provision", "mentors", "families", "newlife", "fruit"] as const;
 
 export default function GetInvolvedPage() {

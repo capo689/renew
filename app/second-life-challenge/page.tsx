@@ -9,8 +9,9 @@ import { RelatedRoutes } from "@/components/sections/RelatedRoutes";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { DemoForm } from "@/components/forms/DemoForm";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("challenge.meta.title"), description: copy("challenge.meta.description"), alternates: { canonical: "/second-life-challenge" } };
+export const metadata: Metadata = pageMetadata({ title: copy("challenge.meta.title"), description: copy("challenge.meta.description"), path: "/second-life-challenge", image: "/assets/generated/renew-hero-workshop.png", imageAlt: copy("home.hero.alt") });
 const roles = ["builder", "mentor", "team"] as const;
 
 export default function ChallengePage() {

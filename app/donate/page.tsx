@@ -10,8 +10,9 @@ import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { CopyLink } from "@/components/ui/CopyLink";
 import { DemoForm } from "@/components/forms/DemoForm";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("donate.meta.title"), description: copy("donate.meta.description"), alternates: { canonical: "/donate" } };
+export const metadata: Metadata = pageMetadata({ title: copy("donate.meta.title"), description: copy("donate.meta.description"), path: "/donate", image: "/assets/generated/renew-donation-intake.png", imageAlt: copy("home.donation.alt") });
 const needs: CopyId[] = ["donation.need.tables", "donation.need.dressers", "donation.need.beds", "donation.need.couches", "donation.need.tools"];
 const guidance = ["accept", "review", "decline"] as const;
 

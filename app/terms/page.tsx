@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalCopy, LegalOverlay, LegalSection } from "@/components/legal/LegalOverlay";
 import { copy } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("terms.meta.title"), description: copy("terms.meta.description"), alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMetadata({ title: copy("terms.meta.title"), description: copy("terms.meta.description"), path: "/terms" });
 
 export default function TermsPage() {
   return <LegalOverlay eyebrow="terms.eyebrow" title="terms.title" intro="terms.intro">

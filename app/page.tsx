@@ -10,8 +10,9 @@ import { Journey } from "@/components/home/Journey";
 import { HeroRenewScene } from "@/components/webgl/HeroRenewScene.client";
 import { CalendarButton } from "@/components/ui/CalendarButton";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("home.meta.title"), description: copy("home.meta.description"), alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMetadata({ title: copy("home.meta.title"), description: copy("home.meta.description"), path: "/", image: "/og.png", imageAlt: "RENEW — Nothing Wasted. Potential Revealed. October 3, 2026 in Bend, Oregon." });
 const needs: CopyId[] = ["donation.need.tables", "donation.need.dressers", "donation.need.beds", "donation.need.couches", "donation.need.tools"];
 const impacts: CopyId[] = ["impact.furniture", "impact.proceeds", "impact.materials", "impact.relationships"];
 const metrics: CopyId[] = ["impact.metric.items", "impact.metric.volunteers", "impact.metric.families", "impact.metric.funds"];

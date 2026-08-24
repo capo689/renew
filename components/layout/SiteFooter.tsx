@@ -39,6 +39,6 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       </section>
     </div>
 
-    <div className="footer-bottom"><p data-copy-id="global.footer.copyright">{copy("global.footer.copyright")}</p><div className="footer-legal-links"><button disabled data-copy-id="global.footer.accessibility">{copy("global.footer.accessibility")}</button><Link href="/terms" data-copy-id="global.footer.terms">{copy("global.footer.terms")}</Link><Link href="/privacy" data-copy-id="global.footer.privacy">{copy("global.footer.privacy")}</Link></div></div>
+    <div className="footer-bottom"><p data-copy-id="global.footer.copyright">{copy("global.footer.copyright")}</p><div className="footer-legal-links"><Link href="/accessibility" data-copy-id="global.footer.accessibility">{copy("global.footer.accessibility")}</Link><Link href="/terms" data-copy-id="global.footer.terms">{copy("global.footer.terms")}</Link><Link href="/privacy" data-copy-id="global.footer.privacy">{copy("global.footer.privacy")}</Link></div></div>
   </footer>;
 }

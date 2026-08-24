@@ -7,8 +7,9 @@ import { RelatedRoutes } from "@/components/sections/RelatedRoutes";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { DemoForm } from "@/components/forms/DemoForm";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("leaders.meta.title"), description: copy("leaders.meta.description"), alternates: { canonical: "/team-leaders" } };
+export const metadata: Metadata = pageMetadata({ title: copy("leaders.meta.title"), description: copy("leaders.meta.description"), path: "/team-leaders", image: "/assets/generated/renew-community-impact.png", imageAlt: copy("home.impact.alt") });
 const roles = ["operations", "furniture", "people", "partnerships", "experience", "marketing"] as const;
 
 export default function LeadersPage() {

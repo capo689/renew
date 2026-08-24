@@ -11,8 +11,9 @@ import { CopyLink } from "@/components/ui/CopyLink";
 import { DemoForm } from "@/components/forms/DemoForm";
 import { MarketFilter } from "@/components/market/MarketFilter";
 import { copy, type CopyId } from "@/content/copy";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: copy("market.meta.title"), description: copy("market.meta.description"), alternates: { canonical: "/renew-market" } };
+export const metadata: Metadata = pageMetadata({ title: copy("market.meta.title"), description: copy("market.meta.description"), path: "/renew-market", image: "/assets/generated/renew-market-makers.png", imageAlt: copy("home.market.alt") });
 
 export default function MarketPage() {
   return <><SiteHeader activeRoute="/renew-market" /><main id="main-content" className="route-page market-page">
