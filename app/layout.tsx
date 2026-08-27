@@ -4,6 +4,7 @@ import "./globals.css";
 import { copy } from "@/content/copy";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { absoluteUrl, ORGANIZATION_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import { VENUE_STRUCTURED_ADDRESS } from "@/lib/venue";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 
 const websiteSchema = [
   { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, alternateName: "RENEW", url: SITE_URL, inLanguage: "en-US", publisher: { "@id": `${SITE_URL}/#organization` } },
-  { "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: ORGANIZATION_NAME, alternateName: "RENEW", url: SITE_URL, email: "renew@tfabend.org", telephone: "+1-541-350-1200", image: absoluteUrl("/og.png"), address: { "@type": "PostalAddress", streetAddress: "2550 NE Butler Market Road", addressLocality: "Bend", addressRegion: "OR", addressCountry: "US" } },
+  { "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: ORGANIZATION_NAME, alternateName: "RENEW", url: SITE_URL, email: "renew@tfabend.org", telephone: "+1-541-350-1200", image: absoluteUrl("/og.png"), address: VENUE_STRUCTURED_ADDRESS },
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

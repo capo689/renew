@@ -2,9 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { copy } from "@/content/copy";
-
-const venuePosition: [number, number] = [44.0843495, -121.2652629];
-const directionsUrl = "https://www.google.com/maps/search/?api=1&query=2550%20NE%20Butler%20Market%20Road%2C%20Bend%2C%20Oregon";
+import { GOOGLE_DIRECTIONS_URL, VENUE_POSITION } from "@/lib/venue";
 
 export function RenewVenueMap() {
   const mapNode = useRef<HTMLDivElement>(null);
@@ -19,7 +17,7 @@ export function RenewVenueMap() {
       if (disposed || !mapNode.current) return;
 
       map = L.map(mapNode.current, {
-        center: venuePosition,
+        center: VENUE_POSITION,
         zoom: 15,
         zoomControl: false,
         scrollWheelZoom: false,
@@ -40,7 +38,7 @@ export function RenewVenueMap() {
         popupAnchor: [0, -88],
       });
 
-      const marker = L.marker(venuePosition, {
+      const marker = L.marker(VENUE_POSITION, {
         icon,
         title: copy("event.venue"),
         alt: copy("event.venue"),
@@ -59,7 +57,7 @@ export function RenewVenueMap() {
 
       const link = document.createElement("a");
       link.dataset.copyId = "details.directions.cta";
-      link.href = directionsUrl;
+      link.href = GOOGLE_DIRECTIONS_URL;
       link.target = "_blank";
       link.rel = "noreferrer";
       link.textContent = copy("details.directions.cta");
