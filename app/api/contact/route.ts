@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+const FORM_RECIPIENT = "Creatingassurance@gmail.com";
+const FORM_SENDER = "RENEW Website <forms@renewbend.com>";
 const MAX_BODY_BYTES = 32_000;
 const MAX_FIELD_LENGTH = 5_000;
 
@@ -27,8 +29,8 @@ function cleanFields(value: unknown): Record<string, string> | null {
 }
 
 export async function POST(request: Request) {
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (!accessKey) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
     return NextResponse.json({ ok: false, error: "Form delivery is not configured." }, { status: 503 });
   }
 
@@ -52,34 +54,47 @@ export async function POST(request: Request) {
 
   const formName = formNames[mode] || formNames.contact;
   const reference = `RNW-${Date.now().toString(36).toUpperCase()}`;
-  const payload: Record<string, string> = {
-    access_key: accessKey,
+  const message = [
+    `A new ${formName} submission was received from renewbend.com.`,
+    "",
+    `Reference: ${reference}`,
+    `Form: ${formName}`,
+    "",
+    ...Object.entries(fields).map(([key, value]) => `${key.replaceAll("_", " ")}: ${value}`),
+  ].join("\n");
+
+  const payload: Record<string, unknown> = {
+    from: FORM_SENDER,
+    to: [FORM_RECIPIENT],
     subject: `New RENEW submission: ${formName}`,
-    from_name: "RENEW Website",
-    form_type: formName,
-    reference,
-    ...fields,
+    text: message,
   };
 
-  if (fields.email) payload.replyto = fields.email;
+  if (fields.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+    payload.reply_to = fields.email;
+  }
 
   try {
-    const response = await fetch(WEB3FORMS_ENDPOINT, {
+    const response = await fetch(RESEND_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify(payload),
       cache: "no-store",
     });
-    const result = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+    const result = (await response.json().catch(() => null)) as { id?: string; message?: string } | null;
 
-    if (!response.ok || !result?.success) {
-      console.error("Web3Forms rejected a RENEW submission", response.status, result?.message);
+    if (!response.ok || !result?.id) {
+      console.error("Resend rejected a RENEW submission", response.status, result?.message);
       return NextResponse.json({ ok: false, error: "The message could not be delivered." }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true, reference });
   } catch (error) {
-    console.error("Web3Forms request failed", error);
+    console.error("Resend request failed", error);
     return NextResponse.json({ ok: false, error: "The message could not be delivered." }, { status: 502 });
   }
 }
