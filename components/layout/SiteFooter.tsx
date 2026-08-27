@@ -39,6 +39,16 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       </section>
     </div>
 
-    <div className="footer-bottom"><p data-copy-id="global.footer.copyright">{copy("global.footer.copyright")}</p><div className="footer-legal-links"><Link href="/accessibility" data-copy-id="global.footer.accessibility">{copy("global.footer.accessibility")}</Link><Link href="/terms" data-copy-id="global.footer.terms">{copy("global.footer.terms")}</Link><Link href="/privacy" data-copy-id="global.footer.privacy">{copy("global.footer.privacy")}</Link></div></div>
+    <div className="footer-bottom">
+      <div className="footer-signoff">
+        <p data-copy-id="global.footer.copyright">{copy("global.footer.copyright")}</p>
+        <a className="footer-credit" href="https://adamcagle.com/" target="_blank" rel="noreferrer">
+          <span data-copy-id="global.footer.credit">{copy("global.footer.credit")}</span>
+          <strong>adamcagle.com</strong><i aria-hidden="true">↗</i>
+          <span className="sr-only" data-copy-id="global.external.newTab">{copy("global.external.newTab")}</span>
+        </a>
+      </div>
+      <div className="footer-legal-links"><Link href="/accessibility" data-copy-id="global.footer.accessibility">{copy("global.footer.accessibility")}</Link><Link href="/terms" data-copy-id="global.footer.terms">{copy("global.footer.terms")}</Link><Link href="/privacy" data-copy-id="global.footer.privacy">{copy("global.footer.privacy")}</Link></div>
+    </div>
   </footer>;
 }

@@ -34,6 +34,7 @@
     "global.footer.privacy": { "tag": "a", "text": "Privacy", "notes": "Placeholder route or disabled until policy supplied." },
     "global.footer.accessibility": { "tag": "a", "text": "Accessibility", "notes": "Accessibility statement overlay route." },
     "global.footer.copyright": { "tag": "p", "text": "© 2026 The Fellowship at Bend. All rights reserved.", "notes": "Confirm legal owner before launch." },
+    "global.footer.credit": { "tag": "span", "text": "Site created by", "notes": "Footer creator credit." },
 
     "event.date.long": { "tag": "time", "text": "Saturday, October 3, 2026", "notes": "Canonical human-readable event date." },
     "event.date.short": { "tag": "time", "text": "October 3, 2026", "notes": "Compact date." },
