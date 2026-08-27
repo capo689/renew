@@ -61,6 +61,7 @@ export function DemoForm({ mode, defaultChoice = "" }: { mode: Mode; defaultChoi
   const [errors, setErrors] = useState<string[]>([]);
   const [step, setStep] = useState<"edit"|"review"|"done">("edit");
   const [busy, setBusy] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [reference, setReference] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
   const [fileError, setFileError] = useState<CopyId | null>(null);
@@ -88,15 +89,31 @@ export function DemoForm({ mode, defaultChoice = "" }: { mode: Mode; defaultChoi
     return invalid;
   };
   const beginReview = (event: React.FormEvent) => { event.preventDefault(); const invalid=validate(); if(invalid.length){document.getElementById(`field-${invalid[0]}`)?.focus();return;} setStep("review"); };
-  const finish = async () => { setBusy(true); const result=await submitDemoForm(values); setReference(result.reference); setBusy(false); setStep("done"); };
-  const clear = () => { setValues({choice:defaultChoice}); setErrors([]); setStep("edit"); setReference(""); setShowReset(false); setFileError(null); if(preview)URL.revokeObjectURL(preview); setPreview(null); };
+  const finish = async () => {
+    setBusy(true);
+    setSubmitError(false);
+    const submittedValues = Object.fromEntries(Object.entries(values).map(([name, value]) => {
+      const field = allFields.find((candidate) => candidate.name === name);
+      return [name, field?.options?.includes(value as CopyId) ? copy(value as CopyId) : value];
+    }));
+    try {
+      const result = await submitDemoForm(mode, submittedValues);
+      setReference(result.reference);
+      setStep("done");
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const clear = () => { setValues({choice:defaultChoice}); setErrors([]); setSubmitError(false); setStep("edit"); setReference(""); setShowReset(false); setFileError(null); if(preview)URL.revokeObjectURL(preview); setPreview(null); };
   const pickFile = (file?: File) => { if(!file)return; if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setFileError("form.error.fileType");return;} if(file.size>10*1024*1024){setFileError("form.error.fileSize");return;} setFileError(null); if(preview)URL.revokeObjectURL(preview); setPreview(URL.createObjectURL(file)); };
 
   if (step === "done") return <section className="form-confirm" role="status"><h2 ref={headingRef} tabIndex={-1} data-copy-id={c.confirmTitle}>{copy(c.confirmTitle)}</h2><p data-copy-id={c.confirmBody}>{copy(c.confirmBody)}</p><strong>{reference}</strong><button className="button inverse" onClick={clear} data-copy-id="form.common.startAnother">{copy("form.common.startAnother")}</button></section>;
-  if (step === "review") return <section className="form-review"><h2 ref={headingRef} tabIndex={-1} data-copy-id={c.submit}>{copy(c.submit)}</h2><dl>{visibleFields.filter((f)=>values[f.name]).map((f)=><div key={f.name}><dt data-copy-id={f.id}>{copy(f.id)}</dt><dd data-copy-id={f.options?.includes(values[f.name] as CopyId)?values[f.name]:undefined}>{f.options?.includes(values[f.name] as CopyId)?copy(values[f.name] as CopyId):values[f.name]}</dd></div>)}</dl>{preview&&<Image src={preview} alt="" width={180} height={130} unoptimized/>}<div className="form-actions"><button className="button secondary" type="button" onClick={()=>setStep("edit")} data-copy-id="form.common.back">{copy("form.common.back")}</button><button className="button primary" type="button" onClick={finish} disabled={busy} data-copy-id={busy?"form.common.reviewing":"form.common.continue"}>{copy(busy?"form.common.reviewing":"form.common.continue")}</button></div></section>;
+  if (step === "review") return <section className="form-review"><h2 ref={headingRef} tabIndex={-1} data-copy-id={c.submit}>{copy(c.submit)}</h2><dl>{visibleFields.filter((f)=>values[f.name]).map((f)=><div key={f.name}><dt data-copy-id={f.id}>{copy(f.id)}</dt><dd data-copy-id={f.options?.includes(values[f.name] as CopyId)?values[f.name]:undefined}>{f.options?.includes(values[f.name] as CopyId)?copy(values[f.name] as CopyId):values[f.name]}</dd></div>)}</dl>{preview&&<Image src={preview} alt="" width={180} height={130} unoptimized/>}{submitError&&<p className="field-error" role="alert" data-copy-id="form.error.submit">{copy("form.error.submit")}</p>}<div className="form-actions"><button className="button secondary" type="button" onClick={()=>setStep("edit")} data-copy-id="form.common.back">{copy("form.common.back")}</button><button className="button primary" type="button" onClick={finish} disabled={busy} data-copy-id={busy?"form.common.sending":"form.common.send"}>{copy(busy?"form.common.sending":"form.common.send")}</button></div></section>;
 
   return <form className="demo-form" onSubmit={beginReview} noValidate>
-    <div className="demo-notice"><p data-copy-id="global.demo.notice">{copy("global.demo.notice")}</p></div><h2 data-copy-id={c.title}>{copy(c.title)}</h2>
+    <h2 data-copy-id={c.title}>{copy(c.title)}</h2>
     <p className="form-key"><span data-copy-id="form.common.required">{copy("form.common.required")}</span> · <span data-copy-id="form.common.optional">{copy("form.common.optional")}</span></p>
     {errors.length>0&&<div className="error-summary" role="alert"><strong data-copy-id="form.common.errorSummary">{copy("form.common.errorSummary")}</strong><p data-copy-id={errors.includes("email")?"form.error.email":errors.includes("phone")?"form.error.phone":"form.error.required"}>{copy(errors.includes("email")?"form.error.email":errors.includes("phone")?"form.error.phone":"form.error.required")}</p></div>}
     <div className="form-grid">{visibleFields.map((f)=><label key={f.name} className={f.wide?"wide":""} htmlFor={`field-${f.name}`} data-copy-id={f.id}>{copy(f.id)} {f.required&&<span aria-hidden="true">*</span>}
@@ -107,6 +124,7 @@ export function DemoForm({ mode, defaultChoice = "" }: { mode: Mode; defaultChoi
           : <input id={`field-${f.name}`} type={f.type||"text"} min={f.type==="number"?1:undefined} max={f.type==="number"?99:undefined} value={values[f.name]||""} onChange={(e)=>update(f.name,e.target.value)} aria-invalid={errors.includes(f.name)}/>}
       {f.help&&<small data-copy-id={f.help}>{copy(f.help)}</small>}{errors.includes(f.name)&&<small className="field-error" data-copy-id={f.name==="email"?"form.error.email":f.name==="phone"?"form.error.phone":"form.error.required"}>{copy(f.name==="email"?"form.error.email":f.name==="phone"?"form.error.phone":"form.error.required")}</small>}
     </label>)}
+    <label className="form-honeypot" aria-hidden="true">Leave this field empty<input type="text" name="botcheck" tabIndex={-1} autoComplete="off" value={values.botcheck||""} onChange={(e)=>update("botcheck",e.target.value)}/></label>
     {(mode==="donation"||mode==="vendor")&&<label className="wide file-field" data-copy-id={mode==="vendor"?"form.vendor.images.label":"form.upload.label"}>{copy(mode==="vendor"?"form.vendor.images.label":"form.upload.label")}<span className="file-button" data-copy-id="form.upload.choose">{copy("form.upload.choose")}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e)=>pickFile(e.target.files?.[0])}/><small data-copy-id="form.upload.help">{copy("form.upload.help")}</small>{fileError&&<small className="field-error" data-copy-id={fileError}>{copy(fileError)}</small>}{preview&&<span className="preview"><Image src={preview} alt="" width={90} height={70} unoptimized/><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);}} data-copy-id="form.upload.remove">{copy("form.upload.remove")}</button></span>}</label>}
     {consentByMode[mode]&&<label className="wide consent-field"><input id="field-consent" type="checkbox" checked={values.consent==="yes"} onChange={(e)=>update("consent",e.target.checked?"yes":"")}/><span data-copy-id={consentByMode[mode]}>{copy(consentByMode[mode]!)}</span>{errors.includes("consent")&&<small className="field-error" data-copy-id="form.error.required">{copy("form.error.required")}</small>}</label>}
     </div>

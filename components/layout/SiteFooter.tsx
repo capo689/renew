@@ -19,7 +19,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
         <span className="footer-zone-number" aria-hidden="true">01</span>
         <h2 data-copy-id="global.footer.engage">{copy("global.footer.engage")}</h2>
         <p data-copy-id="global.footer.mission">{copy("global.footer.mission")}</p>
-        <span className="demo-badge" data-copy-id="global.demo.badge">{copy("global.demo.badge")}</span>
+        <span className="demo-badge" data-copy-id="global.site.badge">{copy("global.site.badge")}</span>
       </section>
 
       <nav className="footer-links" aria-label={copy("global.footer.act")}>
