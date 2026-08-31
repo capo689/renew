@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { copy, type CopyId } from "@/content/copy";
-const stages = ["reclaim","restore","renew","reimagine","repurpose"] as const;
+const stages = ["reclaim","restore","reimagine","repurpose"] as const;
 
 export function Journey() {
   const [active,setActive]=useState(0); const stage=stages[active];

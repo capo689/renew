@@ -7,10 +7,11 @@ import { SkipLink } from "./SkipLink";
 
 const nav: { href: string; id: CopyId }[] = [
   { href: "/#about", id: "global.header.nav.about" },
-  { href: "/#journey", id: "global.header.nav.journey" },
-  { href: "/get-involved", id: "global.header.nav.involved" },
-  { href: "/team-leaders", id: "global.header.nav.leaders" },
   { href: "/event-details", id: "global.header.nav.details" },
+  { href: "/second-life-challenge", id: "global.header.nav.challenge" },
+  { href: "/volunteer", id: "global.header.nav.volunteer" },
+  { href: "/businesses-mentors", id: "global.header.nav.business" },
+  { href: "/renew-market", id: "global.header.nav.market" },
 ];
 
 export function SiteHeader({ activeRoute }: { activeRoute?: string }) {

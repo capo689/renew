@@ -14,6 +14,8 @@ const formNames: Record<string, string> = {
   leader: "Team Leader Interest",
   prayer: "Prayer Commitment",
   contact: "General Contact",
+  volunteer: "Volunteer Interest",
+  business: "Business + Mentor Interest",
 };
 
 function cleanFields(value: unknown): Record<string, string> | null {

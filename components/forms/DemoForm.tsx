@@ -5,7 +5,7 @@ import Image from "next/image";
 import { copy, type CopyId } from "@/content/copy";
 import { submitDemoForm } from "@/lib/demo-submit";
 
-type Mode = "involved" | "donation" | "challenge" | "vendor" | "leader" | "prayer" | "contact";
+type Mode = "involved" | "donation" | "challenge" | "vendor" | "leader" | "prayer" | "contact" | "volunteer" | "business";
 type FieldDef = { id: CopyId; name: string; type?: string; required?: boolean; wide?: boolean; options?: CopyId[]; textarea?: boolean; help?: CopyId; show?: (values: Record<string,string>) => boolean };
 const config: Record<Mode, { title: CopyId; submit: CopyId; confirmTitle: CopyId; confirmBody: CopyId }> = {
   involved: { title: "involved.form.title", submit: "involved.form.submit", confirmTitle: "involved.confirm.title", confirmBody: "involved.confirm.body" },
@@ -15,6 +15,8 @@ const config: Record<Mode, { title: CopyId; submit: CopyId; confirmTitle: CopyId
   leader: { title: "leaders.form.title", submit: "leaders.form.submit", confirmTitle: "leaders.confirm.title", confirmBody: "leaders.confirm.body" },
   prayer: { title: "form.prayer.commitment.label", submit: "form.prayer.submit", confirmTitle: "form.prayer.confirm.title", confirmBody: "form.prayer.confirm.body" },
   contact: { title: "details.contact.title", submit: "details.contact.submit", confirmTitle: "details.contact.confirm.title", confirmBody: "details.contact.confirm.body" },
+  volunteer: { title: "volunteer.form.title", submit: "volunteer.form.submit", confirmTitle: "volunteer.confirm.title", confirmBody: "volunteer.confirm.body" },
+  business: { title: "business.form.title", submit: "business.form.submit", confirmTitle: "business.confirm.title", confirmBody: "business.confirm.body" },
 };
 const pathOptions: CopyId[] = ["path.give.title","path.build.title","path.teach.title","path.sell.title","path.serve.title","path.share.title","leader.card.cta","form.prayer.commitment.label"];
 const roleOptions: CopyId[] = ["leader.operations.title","leader.furniture.title","leader.people.title","leader.partnerships.title","leader.experience.title","leader.marketing.title"];
@@ -35,9 +37,11 @@ function fieldsFor(mode: Mode): FieldDef[] {
     {id:"form.donation.address.label",name:"address",wide:true,show:(v)=>v.logistics==="form.donation.pickup"},{id:"form.donation.access.label",name:"access",wide:true,help:"form.donation.access.help"},
   ];
   if (mode === "challenge") return [...common,
-    {id:"form.challenge.audience.label",name:"audience",options:["challenge.audience.builder","challenge.audience.mentor","challenge.audience.team"],required:true},
+    {id:"form.challenge.division.label",name:"division",options:["challenge.division.furniture.title","challenge.division.scratch.title"],required:true},
+    {id:"form.challenge.audience.label",name:"audience",options:["challenge.audience.builder","challenge.audience.team"],required:true},
     {id:"form.challenge.experience.label",name:"experience",required:true},{id:"form.challenge.project.label",name:"project",textarea:true,wide:true,required:true},
-    {id:"form.challenge.skills.label",name:"skills",wide:true},{id:"form.challenge.mentor.label",name:"mentor",required:true},
+    {id:"form.challenge.materials.label",name:"materials",wide:true,required:true},{id:"form.challenge.dimensions.label",name:"dimensions",required:true},
+    {id:"form.challenge.delivery.label",name:"delivery",options:["form.challenge.delivery.yes","form.challenge.delivery.help"],required:true},
     {id:"form.challenge.teamName.label",name:"teamName",show:(v)=>v.audience==="challenge.audience.team"},{id:"form.challenge.teamSize.label",name:"teamSize",type:"number",show:(v)=>v.audience==="challenge.audience.team"},
     {id:"form.challenge.accessibility.label",name:"accessibility",textarea:true,wide:true},
   ];
@@ -49,10 +53,20 @@ function fieldsFor(mode: Mode): FieldDef[] {
   ];
   if (mode === "leader") return [...common,{id:"form.leader.role.label",name:"role",options:roleOptions,required:true},{id:"form.leader.experience.label",name:"experience",textarea:true,wide:true,required:true},{id:"form.leader.why.label",name:"why",textarea:true,wide:true,required:true},{id:"form.leader.availability.label",name:"availability",wide:true}];
   if (mode === "prayer") return [common[0],common[2],{id:"form.prayer.theme.label",name:"theme",required:true},{id:"form.prayer.request.label",name:"request",textarea:true,wide:true}];
+  if (mode === "volunteer") return [...common,
+    {id:"form.volunteer.timing.label",name:"timing",options:["form.volunteer.timing.before","form.volunteer.timing.day","form.volunteer.timing.both"],required:true},
+    {id:"form.volunteer.interest.label",name:"interest",options:["volunteer.team.setup.title","volunteer.team.hospitality.title","volunteer.team.donation.title","volunteer.team.activities.title","volunteer.team.prayer.title","volunteer.team.cleanup.title"],required:true},
+    {id:"form.volunteer.experience.label",name:"experience",textarea:true,wide:true},{id:"form.volunteer.availability.label",name:"availability",wide:true},{id:"form.volunteer.accessibility.label",name:"accessibility",textarea:true,wide:true},
+  ];
+  if (mode === "business") return [...common,
+    {id:"form.business.organization.label",name:"organization",required:true},{id:"form.business.website.label",name:"website",type:"url"},
+    {id:"form.business.path.label",name:"participation",options:["business.action.showcase.title","business.action.demonstrate.title","business.action.teach.title","business.action.hands.title","business.action.mentor.title","business.action.careers.title"],required:true},
+    {id:"form.business.offer.label",name:"offer",textarea:true,wide:true,required:true},{id:"form.business.audience.label",name:"audience",wide:true},{id:"form.business.needs.label",name:"needs",textarea:true,wide:true},
+  ];
   return [...common,{id:"form.common.message.label",name:"message",textarea:true,wide:true,required:true}];
 }
 
-const consentByMode: Partial<Record<Mode, CopyId>> = { donation:"form.donation.consent", challenge:"form.challenge.consent", vendor:"form.vendor.consent", leader:"form.leader.consent" };
+const consentByMode: Partial<Record<Mode, CopyId>> = { donation:"form.donation.consent", challenge:"form.challenge.consent", vendor:"form.vendor.consent", leader:"form.leader.consent", volunteer:"form.volunteer.consent", business:"form.business.consent" };
 
 export function DemoForm({ mode, defaultChoice = "" }: { mode: Mode; defaultChoice?: string }) {
   const c = config[mode];

@@ -3,8 +3,8 @@ import { copy, type CopyId } from "@/content/copy";
 import { CalendarButton } from "@/components/ui/CalendarButton";
 import { INTERNAL_DIRECTIONS_URL } from "@/lib/venue";
 
-const explore: [string, CopyId][] = [["/#about","global.header.nav.about"],["/#journey","global.header.nav.journey"],["/#experience","home.experience.eyebrow"],["/#impact","home.impact.eyebrow"],["/#prayer","home.prayer.eyebrow"]];
-const actions: [string, CopyId][] = [["/get-involved","global.header.nav.involved"],["/donate","home.hero.cta.donate"],["/second-life-challenge","home.challenge.title"],["/renew-market","home.market.title"],["/team-leaders","global.header.nav.leaders"]];
+const explore: [string, CopyId][] = [["/#about","global.header.nav.about"],["/event-details","global.header.nav.details"],["/second-life-challenge","global.header.nav.challenge"],["/renew-market","global.header.nav.market"]];
+const actions: [string, CopyId][] = [["/volunteer","global.header.nav.volunteer"],["/businesses-mentors","global.header.nav.business"],["/get-involved","global.header.nav.involved"],["/donate","home.hero.cta.donate"]];
 
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
   return <footer className={`site-footer ${compact ? "compact" : ""}`}>
@@ -19,7 +19,6 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
         <span className="footer-zone-number" aria-hidden="true">01</span>
         <h2 data-copy-id="global.footer.engage">{copy("global.footer.engage")}</h2>
         <p data-copy-id="global.footer.mission">{copy("global.footer.mission")}</p>
-        <span className="demo-badge" data-copy-id="global.site.badge">{copy("global.site.badge")}</span>
       </section>
 
       <nav className="footer-links" aria-label={copy("global.footer.act")}>
