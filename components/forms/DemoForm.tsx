@@ -49,7 +49,7 @@ function fieldsFor(mode: Mode): FieldDef[] {
     {id:"form.vendor.business.label",name:"business",required:true},{id:"form.vendor.contact.label",name:"vendorContact",required:true},
     {id:"form.vendor.website.label",name:"website",type:"url"},{id:"form.vendor.categories.label",name:"categories",options:categoryOptions,required:true},
     {id:"form.vendor.description.label",name:"description",textarea:true,wide:true,required:true},{id:"form.vendor.booth.label",name:"booth",wide:true},
-    {id:"form.vendor.power.label",name:"power"},
+    {id:"form.vendor.power.label",name:"power"},{id:"form.vendor.fee.label",name:"feeType",options:["form.fee.sell","form.fee.sellSponsor"],required:true,wide:true},
   ];
   if (mode === "leader") return [...common,{id:"form.leader.role.label",name:"role",options:roleOptions,required:true},{id:"form.leader.experience.label",name:"experience",textarea:true,wide:true,required:true},{id:"form.leader.why.label",name:"why",textarea:true,wide:true,required:true},{id:"form.leader.availability.label",name:"availability",wide:true}];
   if (mode === "prayer") return [common[0],common[2],{id:"form.prayer.theme.label",name:"theme",required:true},{id:"form.prayer.request.label",name:"request",textarea:true,wide:true}];
@@ -60,6 +60,8 @@ function fieldsFor(mode: Mode): FieldDef[] {
   ];
   if (mode === "business") return [...common,
     {id:"form.business.organization.label",name:"organization",required:true},{id:"form.business.website.label",name:"website",type:"url"},
+    {id:"form.business.fee.label",name:"feeType",options:["form.fee.contribute","form.fee.sell"],required:true,wide:true},
+    {id:"form.business.sponsor.label",name:"sponsorInterest",options:["form.business.sponsor.no","form.business.sponsor.yes"],required:true,wide:true},
     {id:"form.business.path.label",name:"participation",options:["business.action.showcase.title","business.action.demonstrate.title","business.action.teach.title","business.action.hands.title","business.action.mentor.title","business.action.careers.title"],required:true},
     {id:"form.business.offer.label",name:"offer",textarea:true,wide:true,required:true},{id:"form.business.audience.label",name:"audience",wide:true},{id:"form.business.needs.label",name:"needs",textarea:true,wide:true},
   ];

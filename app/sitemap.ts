@@ -16,5 +16,5 @@ const routes = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(([path, priority, changeFrequency]) => ({ url: absoluteUrl(path), lastModified: new Date("2026-08-31"), changeFrequency, priority }));
+  return routes.map(([path, priority, changeFrequency]) => ({ url: absoluteUrl(path), lastModified: new Date("2026-09-02"), changeFrequency, priority }));
 }
