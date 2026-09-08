@@ -3,7 +3,7 @@ import Link from "next/link";
 import { copy, type CopyId } from "@/content/copy";
 import { LegalCloseButton } from "@/components/legal/LegalCloseButton.client";
 
-export function LegalOverlay({ eyebrow, title, intro, metaLabel = "legal.effective.label", metaDate = "legal.effective.date", metaDateTime = "2026-09-02", children }: { eyebrow: CopyId; title: CopyId; intro: CopyId; metaLabel?: CopyId; metaDate?: CopyId; metaDateTime?: string; children: ReactNode }) {
+export function LegalOverlay({ eyebrow, title, intro, metaLabel = "legal.effective.label", metaDate = "legal.effective.date", metaDateTime = "2026-09-08", children }: { eyebrow: CopyId; title: CopyId; intro: CopyId; metaLabel?: CopyId; metaDate?: CopyId; metaDateTime?: string; children: ReactNode }) {
   return <main className="legal-overlay" id="main-content">
     <article className="legal-sheet" role="dialog" aria-modal="true" aria-labelledby="legal-title">
       <header className="legal-header">
